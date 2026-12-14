@@ -1,6 +1,15 @@
+
 import { createSlice, nanoid } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
+
+import type { Task, TaskInput } from "../../types";
 import { loggedOut } from "../auth/authSlice";
-const initialState = {
+
+interface TasksState {
+  items: Task[];
+}
+
+const initialState: TasksState = {
   items: [],
 };
 
@@ -10,11 +19,11 @@ const tasksSlice = createSlice({
 
   reducers: {
     taskAdded: {
-      reducer(state, action) {
+      reducer(state, action: PayloadAction<Task>) {
         state.items.push(action.payload);
       },
 
-      prepare({ title, subjectId, dueDate }) {
+      prepare({ title, subjectId, dueDate }: TaskInput) {
         return {
           payload: {
             id: nanoid(),
@@ -28,7 +37,7 @@ const tasksSlice = createSlice({
       },
     },
 
-    taskToggled(state, action) {
+    taskToggled(state, action: PayloadAction<string>) {
       const task = state.items.find(
         (task) => task.id === action.payload
       );
@@ -38,15 +47,16 @@ const tasksSlice = createSlice({
       }
     },
 
-    taskDeleted(state, action) {
+    taskDeleted(state, action: PayloadAction<string>) {
       state.items = state.items.filter(
         (task) => task.id !== action.payload
       );
     },
   },
+
   extraReducers: (builder) => {
-  builder.addCase(loggedOut, () => initialState);
-},
+    builder.addCase(loggedOut, () => initialState);
+  },
 });
 
 export const {
