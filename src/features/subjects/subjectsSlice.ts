@@ -1,7 +1,15 @@
 import { createSlice, nanoid } from "@reduxjs/toolkit";
+
+import type { PayloadAction } from "@reduxjs/toolkit";
+import type { Subject } from "../../types";
+
 import { loggedOut } from "../auth/authSlice";
 
-const initialState = {
+interface SubjectsState {
+  items: Subject[];
+}
+
+const initialState: SubjectsState = {
   items: [
     { id: "math", name: "Mathematics" },
     { id: "english", name: "English" },
@@ -15,11 +23,11 @@ const subjectsSlice = createSlice({
 
   reducers: {
     subjectAdded: {
-      reducer(state, action) {
+      reducer(state, action: PayloadAction<Subject>) {
         state.items.push(action.payload);
       },
 
-      prepare(name) {
+      prepare(name: string) {
         return {
           payload: {
             id: nanoid(),
@@ -29,9 +37,10 @@ const subjectsSlice = createSlice({
       },
     },
   },
+
   extraReducers: (builder) => {
-  builder.addCase(loggedOut, () => initialState);
-},
+    builder.addCase(loggedOut, () => initialState);
+  },
 });
 
 export const { subjectAdded } = subjectsSlice.actions;
