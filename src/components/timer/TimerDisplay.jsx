@@ -19,13 +19,13 @@ function TimerDisplay() {
     subjects[0]?.id || ""
   );
 
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(0);
 
-  useEffect(() => {
-    if (!subjects.some((subject) => subject.id === selectedSubjectId)) {
-      setSelectedSubjectId(subjects[0]?.id || "");
-    }
-  }, [subjects, selectedSubjectId]);
+  const effectiveSubjectId = subjects.some(
+    (subject) => subject.id === selectedSubjectId
+  )
+    ? selectedSubjectId
+    : subjects[0]?.id || "";
 
   useEffect(() => {
     if (!running) {
@@ -53,12 +53,12 @@ function TimerDisplay() {
     .join(":");
 
   function handleStart() {
-    if (!selectedSubjectId) {
+    if (!effectiveSubjectId) {
       return;
     }
 
     setNow(Date.now());
-    dispatch(timerStarted(selectedSubjectId));
+    dispatch(timerStarted(effectiveSubjectId));
   }
 
   function handleStop() {
@@ -79,7 +79,7 @@ function TimerDisplay() {
       </p>
 
       <select
-        value={running ? subjectId : selectedSubjectId}
+        value={running ? subjectId : effectiveSubjectId}
         onChange={(event) => setSelectedSubjectId(event.target.value)}
         disabled={running || subjects.length === 0}
       >
