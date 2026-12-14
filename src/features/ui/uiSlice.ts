@@ -1,9 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+import type { Theme, UIState } from "../../types";
+
 const savedTheme = localStorage.getItem("twiga-theme");
 
-const initialState = {
-  theme: savedTheme || "light",
+const initialState: UIState = {
+  theme: savedTheme === "dark" ? "dark" : "light",
 };
 
 const uiSlice = createSlice({
