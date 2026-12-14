@@ -1,6 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const initialState = {
+import type { AuthState } from "../../types";
+
+const initialState: AuthState = {
   isLoggedIn: false,
 };
 
